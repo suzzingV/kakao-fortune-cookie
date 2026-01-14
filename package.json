@@ -1,0 +1,12 @@
+{
+  "name": "kakao-fortune-cookie",
+  "version": "1.0.0",
+  "description": "Kakao Fortune Cookie with AI-generated quests",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1"
+  }
+}

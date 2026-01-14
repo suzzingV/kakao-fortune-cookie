@@ -537,15 +537,44 @@
             }
         }
 
-        function showQuest() {
-            // 랜덤 퀘스트 선택
-            currentQuest = quests[Math.floor(Math.random() * quests.length)];
-
-            document.getElementById('questValue').textContent = currentQuest.value;
-            document.getElementById('questTitle').textContent = currentQuest.title;
-            document.getElementById('questDescription').textContent = currentQuest.description;
-
+        async function showQuest() {
+            // 로딩 상태 표시
+            document.getElementById('questValue').textContent = '✨';
+            document.getElementById('questTitle').textContent = 'AI가 퀘스트를 생성 중...';
+            document.getElementById('questDescription').textContent = '잠시만 기다려주세요!';
             document.getElementById('questCard').classList.add('show');
+
+            try {
+                // API 호출
+                const response = await fetch('/api/quest');
+                const data = await response.json();
+
+                if (data.error && data.fallback) {
+                    // API 에러 시 fallback 사용
+                    currentQuest = data.fallback;
+                } else {
+                    currentQuest = {
+                        value: data.value,
+                        title: data.title,
+                        description: data.description
+                    };
+                }
+
+                // 퀘스트 표시
+                document.getElementById('questValue').textContent = currentQuest.value;
+                document.getElementById('questTitle').textContent = currentQuest.title;
+                document.getElementById('questDescription').textContent = currentQuest.description;
+
+            } catch (error) {
+                console.error('Failed to fetch quest:', error);
+
+                // 네트워크 에러 시 로컬 퀘스트 사용
+                currentQuest = quests[Math.floor(Math.random() * quests.length)];
+
+                document.getElementById('questValue').textContent = currentQuest.value;
+                document.getElementById('questTitle').textContent = currentQuest.title;
+                document.getElementById('questDescription').textContent = currentQuest.description;
+            }
         }
 
         function acceptQuest() {
